@@ -34,12 +34,18 @@ button{font:16px/1.35 system-ui,sans-serif;color:var(--ink);cursor:pointer}
 .big{font-size:44px;font-weight:700;margin:4px 0}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row .go{flex:1;min-width:140px}
 .list{font:14px/1.6 system-ui,sans-serif;color:var(--mute);margin:12px 0 0;padding-left:18px}
+.tabs{display:flex;gap:6px;margin:0 0 14px}
+.tabs button{flex:1;padding:10px 6px;border:1.5px solid var(--line);border-radius:10px;background:transparent;font-weight:600}
+.tabs button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.tabs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input.s{width:100%;font:16px system-ui,sans-serif;padding:11px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin-bottom:12px}
+.it{margin-bottom:10px}.it .ans{color:var(--ok);font:600 15px/1.4 system-ui,sans-serif;margin:6px 0}
 </style>
 </head>
 <body>
 <main>
 <h1>Consumer Behavior Exam Practice</h1>
-<p class="sub">Sets 1 to 8, 20 questions each, with explanations.</p>
+<p class="sub">160 questions from Sets 1 to 8, with explanations.</p>
 <div class="bar"><i id="bar"></i></div>
 <div id="app"></div>
 </main>
@@ -226,31 +232,103 @@ var SETS={1:S1,2:S2,3:S3,4:S4,5:S5,6:S6,7:S7,8:S8},Q=S1;
 var SC={1:9,2:13,3:15,4:11,5:10,6:15,7:11,8:14};
 var app=document.getElementById("app"),bar=document.getElementById("bar");
 var L=[],i=0,right=0,missed=[],done=false;
-function start(n,only){
-  Q=n?SETS[n]:[].concat(S1,S2,S3,S4,S5,S6,S7,S8);L=Q.filter(function(x){return only?x.m:true});
-  i=0;right=0;missed=[];show();
-}
+var tab="set",mixed=false;
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+function ALLQ(){return [].concat(S1,S2,S3,S4,S5,S6,S7,S8)}
+function start(n,only){mixed=false;Q=SETS[n];L=Q.filter(function(x){return only?x.m:true});i=0;right=0;missed=[];show()}
+function startMix(count,only){mixed=true;var p=ALLQ();if(only)p=p.filter(function(x){return x.m});p=shuffle(p);if(count)p=p.slice(0,count);L=p;i=0;right=0;missed=[];show()}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e}
+function btn(txt,cls,fn){var b=el("button",cls,txt);b.onclick=fn;return b}
 function menu(){
   bar.style.width="0";app.innerHTML="";
-  var t=el("div","card");t.style.marginBottom="12px";t.appendChild(el("p","q","Mixed review"));t.appendChild(el("p","sub","Every question you missed on the first try, from all 8 sets."));var tb=el("button","go","Practice all missed questions");tb.onclick=function(){start(0,true)};t.appendChild(tb);app.appendChild(t);
-  [1,2,3,4,5,6,7,8].forEach(function(n){
-    var c=el("div","card");c.style.marginBottom="12px";
-    var m=SETS[n].filter(function(x){return x.m}).length;
-    c.appendChild(el("p","q","Set "+n));
-    c.appendChild(el("p","sub","First attempt: "+SC[n]+" of 20."));
+  var t=el("div","tabs");
+  [["set","By set"],["mix","Mix"],["study","Study"]].forEach(function(p){
+    var b=btn(p[1],p[0]===tab?"on":"",function(){tab=p[0];menu()});t.appendChild(b)});
+  app.appendChild(t);
+  var tot=ALLQ().length,mm=ALLQ().filter(function(x){return x.m}).length;
+  if(tab==="set"){
+    [1,2,3,4,5,6,7,8].forEach(function(n){
+      var c=el("div","card");c.style.marginBottom="12px";
+      var m=SETS[n].filter(function(x){return x.m}).length;
+      c.appendChild(el("p","q","Set "+n));
+      c.appendChild(el("p","sub","First attempt: "+SC[n]+" of 20."));
+      var r=el("div","row");
+      r.appendChild(btn("All 20","go",function(){start(n,false)}));
+      r.appendChild(btn("Only the "+m+" missed","go alt",function(){start(n,true)}));
+      c.appendChild(r);app.appendChild(c)});
+  } else if(tab==="mix"){
+    var c=el("div","card");
+    c.appendChild(el("p","q","Mixed quiz"));
+    c.appendChild(el("p","sub","Questions from all 8 sets in random order. The set is not shown."));
     var r=el("div","row");
-    var a=el("button","go","All 20");a.onclick=function(){start(n,false)};
-    var b=el("button","go alt","Only the "+m+" missed");b.onclick=function(){start(n,true)};
-    r.appendChild(a);r.appendChild(b);c.appendChild(r);app.appendChild(c);
-  });
+    r.appendChild(btn("Random 20","go",function(){startMix(20,false)}));
+    r.appendChild(btn("Random 40","go",function(){startMix(40,false)}));
+    c.appendChild(r);
+    var r2=el("div","row");r2.style.marginTop="8px";
+    r2.appendChild(btn("All "+tot+" shuffled","go alt",function(){startMix(0,false)}));
+    r2.appendChild(btn("Missed only ("+mm+")","go alt",function(){startMix(0,true)}));
+    c.appendChild(r2);app.appendChild(c);
+  } else {
+    var c=el("div","card");
+    c.appendChild(el("p","q","Study the terms"));
+    c.appendChild(el("p","sub","Flashcards: read the question, think, then reveal the answer and explanation. Or search the full answer list."));
+    var r=el("div","row");
+    r.appendChild(btn("Flashcards, shuffled","go",function(){study(false,true)}));
+    r.appendChild(btn("Missed only ("+mm+")","go",function(){study(true,true)}));
+    c.appendChild(r);
+    var r2=el("div","row");r2.style.marginTop="8px";
+    r2.appendChild(btn("Answer list (searchable)","go alt",listView));
+    c.appendChild(r2);app.appendChild(c);
+  }
+}
+function study(only,shuf){mixed=true;var p=ALLQ();if(only)p=p.filter(function(x){return x.m});L=shuf?shuffle(p):p;i=0;card()}
+function card(){
+  bar.style.width=((i+1)/L.length*100)+"%";app.innerHTML="";
+  var x=L[i],c=el("div","card");
+  c.appendChild(el("div","meta","<span>Card "+(i+1)+" of "+L.length+" (Chapter "+x.c+")</span>"));
+  c.appendChild(el("p","q",x.q));
+  var box=el("div"),ob=[];
+  x.o.forEach(function(t,k){var b=el("button","opt","<b>"+"ABCD"[k]+"</b><span>"+t+"</span>");b.disabled=true;ob.push(b);box.appendChild(b)});
+  c.appendChild(box);
+  var slot=el("div");c.appendChild(slot);
+  var rev=btn("Show answer","go",function(){
+    ob[x.a].classList.add("ok");
+    slot.appendChild(el("div","exp","<p><strong>Answer: "+"ABCD"[x.a]+"</strong></p>"+x.e.map(function(p){return "<p>"+p+"</p>"}).join("")));
+    rev.style.display="none"});
+  c.appendChild(rev);
+  var r=el("div","row");
+  var pv=btn("Previous","go alt",function(){i--;card();window.scrollTo(0,0)});if(i===0)pv.disabled=true;
+  var nx=btn(i+1<L.length?"Next":"Done","go",function(){if(i+1<L.length){i++;card();window.scrollTo(0,0)}else menu()});
+  r.appendChild(pv);r.appendChild(nx);c.appendChild(r);
+  c.appendChild(btn("Back to menu","go alt",menu));
+  app.appendChild(c);
+}
+function listView(){
+  bar.style.width="0";app.innerHTML="";
+  app.appendChild(btn("Back to menu","go alt",menu));
+  var inp=el("input","s");inp.type="search";inp.placeholder="Search a term, e.g. priming";inp.style.marginTop="12px";
+  var box=el("div");app.appendChild(inp);app.appendChild(box);
+  var all=ALLQ();
+  function draw(){
+    var f=inp.value.toLowerCase();box.innerHTML="";var n=0;
+    all.forEach(function(x){
+      var ans=x.o[x.a];
+      if(f&&(x.q+" "+ans+" "+x.e.join(" ")).toLowerCase().indexOf(f)<0)return;
+      n++;var d=el("div","card it");
+      d.appendChild(el("p","q",x.q));
+      d.appendChild(el("div","ans","Answer: "+"ABCD"[x.a]+". "+ans));
+      d.appendChild(el("div","exp",x.e.map(function(p){return "<p>"+p+"</p>"}).join("")));
+      box.appendChild(d)});
+    if(!n)box.appendChild(el("p","sub","No matches."));
+  }
+  inp.oninput=draw;draw();
 }
 function show(){
   bar.style.width=(i/L.length*100)+"%";
   app.innerHTML="";
   if(i>=L.length){return end()}
   var x=L[i],c=el("div","card");
-  c.appendChild(el("div","meta","<span>Question "+(i+1)+" of "+L.length+" (Chapter "+x.c+")</span>"+(x.m?"<span class=\"tag\">missed before</span>":"")));
+  c.appendChild(el("div","meta","<span>Question "+(i+1)+" of "+L.length+" (Chapter "+x.c+")</span>"+(x.m&&!mixed?"<span class=\"tag\">missed before</span>":"")));
   c.appendChild(el("p","q",x.q));
   var box=el("div"),btns=[];
   x.o.forEach(function(t,k){
