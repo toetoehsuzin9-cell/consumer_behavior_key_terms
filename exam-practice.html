@@ -45,7 +45,7 @@ input.s{width:100%;font:16px system-ui,sans-serif;padding:11px;border:1.5px soli
 <body>
 <main>
 <h1>Consumer Behavior Exam Practice</h1>
-<p class="sub">160 questions from Sets 1 to 8, with explanations.</p>
+<p class="sub">220 questions from Sets 1 to 11, with explanations.</p>
 <div class="bar"><i id="bar"></i></div>
 <div id="app"></div>
 </main>
@@ -228,13 +228,79 @@ var S5=[
 {c:9,m:0,q:"According to Gallup, the proportion of American adults who self-identify as something other than heterosexual has increased to a new high.",o:TF,a:0,e:["True. Gallup reports a record share of adults identifying as LGBTQ+, and marketers pay attention to this segment."]},
 {c:7,m:1,q:"Decision paralysis occurs when consumers get anxiety and struggle to make a choice among the available options.",o:TF,a:0,e:["True. Too many options cause anxiety, so people delay, delegate or avoid choosing.","Related idea: choice overload."]}
 ];
-var SETS={1:S1,2:S2,3:S3,4:S4,5:S5,6:S6,7:S7,8:S8},Q=S1;
-var SC={1:9,2:13,3:15,4:11,5:10,6:15,7:11,8:14};
+var S9=B([
+[6,0,"Consumers take the well-travelled central route when they are not really motivated to think in depth about the marketer’s arguments.",TF,1,["False. That describes the peripheral route. The central route is for people who are motivated to think carefully."]],
+[6,1,"When we don’t care as much about a product, the way it’s presented could persuade us. This tendency to buy a low involvement product due to its “sexy” packaging highlights the ________.",["theory of cognitive dissonance","elaboration likelihood model (ELM)","paradox of low involvement","slow persuasion model"],2,["Paradox of low involvement: the less we care, the more presentation matters.","ELM is the model of the two routes. The paradox is the specific effect described here."]],
+[6,1,"________ is an active attempt to create or change attitudes.",["Persuasion","Consistency","Elaboration","Commitment"],0,["Persuasion is the definition. Commitment is how strongly we hold an attitude."]],
+[6,1,"Attitudes possess both ________.",["subjective and objective norms","behaviors and values","direction and strength","normative and comparative influences"],2,["Direction (positive or negative) and strength (how strongly held). Subjective norm belongs to the theory of reasoned action."]],
+[6,0,"What does the sleeper effect suggest about source credibility?",["If a receiver is not paying attention, a message cannot be effective.","Many people can learn the important parts of a message even when asleep.","The effectiveness of a message will increase over time.","Differences in attitude change between positive sources and less positive sources diminish over time."],3,["Over time we forget the source, so the gap between credible and less credible sources shrinks."]],
+[6,1,"When consumers access their ________, they evaluate the source of the persuasion attempt less favorably and are less likely to get persuaded.",["reflected glory","cognitive memory","persuasion knowledge","peripheral route"],2,["Persuasion knowledge model: recognizing a persuasion attempt makes us resist (see Set 10, Q19)."]],
+[6,0,"According to the ELM, we take the ________ when we’re not really motivated to think in depth about the marketer’s arguments.",["peripheral route","central route","upper route","lower route"],0,["Peripheral route: we rely on cues such as packaging or a spokesperson."]],
+[6,0,"According to the ELM we will take the ________ to persuasion under conditions of high involvement.",["peripheral route","central route","upper route","lower route"],1,["High involvement = central route = we weigh the arguments."]],
+[6,1,"Does sex appeal in advertising work?",["Overall, the use of a strong sexual appeal is not very well received.","Strong sexual appeals consistently outperform all other types of appeal.","Sexual images are most effective when they attempt to “trick” the consumer into paying attention.","There is no data to answer the question."],0,["Research: strong sexual appeals are generally not well received. They distract from the brand and can offend."]],
+[6,1,"The two-factor theory explains the fine line between ________.",["argument and counter-argument","familiarity and boredom","compliance and non-compliance","affect and cognition"],1,["Repetition builds familiarity but too much causes boredom (wear-out)."]],
+[6,1,"Some students scored higher on difficult GRE questions when they took the test using an MIT pen. This example highlights the ________.",["power of peripheral cues","paradox of low involvement","basking in reflected glory","central route"],1,["The key says paradox of low involvement: presentation details matter more than we expect.","Same idea as the Harvard pen question in Set 5. “Power of peripheral cues” is close, but the key wants the named effect."]],
+[6,0,"Advertisers structure commercials, print ads, and billboards like other art forms; they borrow conventions from literature and art to communicate.",TF,0,["True. Marketers act as storytellers."]],
+[6,0,"It is possible for a person to hold two contradictory attitudes toward the same object.",TF,0,["True. This is attitudinal ambivalence."]],
+[6,1,"When Jillian Jones is confronted with inconsistencies about a purchase, she is feeling cognitive dissonance.",TF,0,["True. Dissonance is the discomfort from inconsistent beliefs or behavior, such as doubts after buying."]],
+[6,1,"Which general attitude function is most closely related to the basic principles of reward and punishment?",["utilitarian function","value-expressive function","ego-defensive function","knowledge function"],0,["Utilitarian: we like what gives pleasure and dislike what causes pain.","Ego-defensive protects us from threats. Value-expressive shows our values. Knowledge organizes information."]],
+[6,0,"New Coke backlash from die-hard Coke fans, even though most preferred its taste in blind tests. Which level of commitment caused this?",["compliance","consistency","internalization","identification"],2,["Internalization: the attitude is part of their identity. Consistency is not a level of commitment."]],
+[6,0,"Jasmine woke up on the wrong side of the bed and can’t explain why she feels drained. What is she experiencing?",["an emotion","a mood","an event","an attitude"],1,["A mood is a temporary state not tied to a specific event. Emotions have a trigger."]],
+[6,0,"________ is a recent advertising trend toward inspirational stories that manipulate our emotions like a roller-coaster.",["Neuromarketing","Sadvertising","Comparative advertising","Mood congruency"],1,["Sadvertising."]],
+[6,1,"Consumers may buy ________ chiefly because the marketer designs a sexy package, chooses a popular spokesperson, or creates a stimulating shopping environment.",["peripheral products","persuasive arguments","high-involvement products","low-involvement products"],3,["Low-involvement products are bought on peripheral cues. “Peripheral products” is not a real term."]],
+[6,0,"Firm XYB got an 11% increase in revenue each year over five years with sadvertising. What were sales after five years if initial sales were $115 million?",["$127.65 million","$176.94 million","$193.78 million","$221.42 million"],2,["Compound: $115M × 1.11⁵ = $193.78M."]]
+]);
+var S10=B([
+[6,0,"Consumers often buy high-involvement products chiefly because the marketer chooses a popular spokesperson.",TF,1,["False. Spokesperson cues mainly sway low-involvement purchases."]],
+[6,0,"In a study of products on TV shows, viewers’ attitudes toward a brand were more positive if the brand ________.",["was associated with someone perceived to be attractive","was positively associated with a character that the viewer liked","advertised adult beverages or snacks they ate while watching TV","was associated with household cleaning products"],1,["Balance theory: liking a character transfers to the brand linked with that character."]],
+[6,1,"Rachel loves a brand of shoes because they project a certain image important to her. Which attitude function does this illustrate?",["utilitarian","knowledge","ego-defensive","value-expressive"],3,["Value-expressive: the attitude expresses her self-concept and values."]],
+[6,1,"A compliance commitment is something a person believes about themselves, a behavior they perform, or an observation about their surroundings.",TF,1,["False. That describes a cognitive element in dissonance theory. Compliance is the lowest level of commitment."]],
+[6,1,"According to the principle of cognitive consistency, ________.",["we are comfortable holding conflicting opinions","we seek out new forms of cognitive dissonance","we form attitudes based on how well they fit with other attitudes","we rarely change our thoughts and attitudes based on new information"],2,["We want harmony among thoughts, feelings and behaviors, so attitudes fit together."]],
+[6,0,"Mood congruency refers to the idea that our moods tend to shape our judgments.",TF,0,["True."]],
+[6,1,"Physically attractive people are perceived as smarter, cooler, and happier than average. These perceptions result from the ________.",["halo effect","principle of cognitive dissonance","balance theory","self-perception theory"],0,["Halo effect: being good on one trait makes us assume other good traits."]],
+[6,1,"Ten different 15-second Bayer spots all demonstrate reasons for using Bayer aspirin to overcome “tune out.” Which theory is the agency using?",["the trait-factor theory","the balanced communication theory","the two-factor theory","the theory of reasoned action"],2,["Variety keeps familiarity rising without boredom: two-factor theory."]],
+[6,0,"One of the three levels of commitment to an attitude is consistency.",TF,1,["False. The levels are compliance, identification and internalization."]],
+[6,1,"The balance theory perspective involves relations among three elements (a triad). Which is one of the elements?",["a person and his or her perceptions","the marketer and its strategy of image building","a person’s beliefs","subconscious motives"],0,["The triad: a person and his or her perceptions of an attitude object and of another person or object."]],
+[6,0,"________ occurs when people appear to “forget” about the negative source and change their attitude.",["The halo effect","The sleeper effect","Native advertising","A message appeal"],1,["Sleeper effect."]],
+[6,0,"According to the ELM we are more likely to pay careful attention to a message that ________.",["is espoused by a celebrity","is subtle","we find more interesting","is low involvement"],2,["Interesting and relevant messages trigger the central route."]],
+[6,0,"TV, radio, magazines, billboards, personal contact, or even a matchbook cover are all examples of media.",TF,0,["True. The medium is how the message travels."]],
+[6,0,"Cassandra vapes in an area with ads about vaping’s health impact and her vaping declines by 25%. She is experiencing ________.",["balance theory","cognitive dissonance","positive unit relations","cognitive consistency"],1,["Knowing it is harmful while doing it creates dissonance, which she reduces by vaping less."]],
+[6,0,"Credibility and attractiveness are two particularly important source characteristics that impact whether receivers accept the message.",TF,0,["True."]],
+[6,1,"Rick wants to persuade a friend to stop smoking. He offers a ________ message presenting the positives and negatives of quitting.",["scarcity","status","two-sided","fear"],2,["Two-sided message: both positives and negatives, more credible to skeptical listeners. A fear appeal would be one-sided and threatening."]],
+[6,1,"Harvard is known for a scholarly reputation. In a multiattribute attitude model, this is known as ________.",["an attribute","a belief","an importance weight","an evaluation"],0,["An attribute is the characteristic being judged. A belief is how much the object has that attribute."]],
+[6,0,"Emotions involve temporary positive or negative affective states that are not necessarily linked to a particular event.",TF,1,["False. That describes moods. Emotions are tied to a specific trigger."]],
+[6,1,"Raven recognized the commercial’s attempt to convince her to buy and muted the television. This illustrates the ________.",["persuasion knowledge model","elaboration likelihood model","theory of cognitive dissonance","narrative transportation model"],0,["Persuasion knowledge model: recognizing a persuasion attempt makes us defend ourselves."]],
+[6,0,"A study found a dark-haired model more effective for gold jewelry than a blond celebrity. Which two ideas of using celebrities are at work?",["Celebrities should be attractive, but not too attractive.","The celebrity’s image should match that of the product, and blond-haired models are too common for the exclusive image of gold.","The celebrity’s image should match that of the product and should embody cultural meaning.","The celebrity’s image should embody cultural meanings that contrast with the product’s cultural stereotypic image."],2,["Match-up: image fits the product and carries cultural meaning."]]
+]);
+var S11=B([
+[12,0,"A person or group with the means to provide positive reinforcement is said to have expert power.",TF,1,["False. That is reward power. Expert power comes from knowledge."]],
+[12,0,"A reference group of people that we actually know is called an aspirational reference group.",TF,1,["False. People we know form an associative (membership) reference group."]],
+[12,1,"Drew bought a Jeep, joined a Facebook group for Jeep owners, attended a Jeep convention and leaves ducks on other Jeeps. Drew’s behavior indicates he is ________.",["seeking group unanimity","sensitive to environmental cues","part of a brand community","influenced by the Red Sneakers effect"],2,["Brand community: owners, rituals and shared meaning around a brand."]],
+[12,1,"Members of a brand community are more likely to criticize products of that brand.",TF,1,["False. Members are loyal and more likely to defend the brand."]],
+[11,1,"Bev often makes choices that are the opposite of what her friends tend to make. She has a ________ style of thinking.",["divergent","convergent","affiliation","emotional"],0,["Divergent: choices that go against the activated group identity."]],
+[11,1,"A ________ is a group whose members share beliefs and common experiences that set them apart from others.",["network","subculture","micro culture","cohort"],1,["Subculture. A cohort is defined by age."]],
+[6,1,"Sadvertising did 13% better than traditional ads, which bumped sales by $27 million. How much did sadvertising increase sales?",["$31.05 million","$29.70 million","$31.59 million","$30.51 million"],3,["$27M × 1.13 = $30.51M."]],
+[11,1,"Yiling is proud to be an American and of Asian ancestry. Her identity is most closely aligned with ________.",["assimilation","cultural fusion","alienation","self-segregation"],1,["Cultural fusion: identifying with both the macroculture and the microculture."]],
+[12,1,"Anna and David have the same degree, social class and church. This illustrates ________.",["influence network","positive reinforcement","referent power","homophily"],3,["Homophily: similarity between people in education, status and beliefs."]],
+[6,1,"Attitudes that perform an ego-defensive function relate to the consumer’s self-concept or central values.",TF,1,["False. Self-concept and central values are the value-expressive function. Ego-defensive protects from threats."]],
+[12,1,"Which of these is NOT listed as an influence on an organizational buyer’s perception of the purchase situation?",["rapport with the salesperson","supplier expectations","organizational climate","buyer’s assessment of their own performance"],0,["Rapport with the salesperson is the one not on the list."]],
+[12,1,"The CRM system calls for family members to make joint decisions.",TF,1,["False. Joint family decision making is the synoptic ideal. CRM is customer relationship management."]],
+[11,1,"Advertising to teens typically depicts ________.",["respected adults recommending the product","qualified experts explaining product benefits to teens","“in” teens using the product","family members of two or three generations using the product together"],2,["Teens look to peers, so ads show “in” teens."]],
+[6,1,"________ is a lasting, general evaluation of people, objects, advertisements, or issues.",["An object","A power","An attitude","An image"],2,["Attitude."]],
+[11,1,"Every consumer possesses multiple social identities (race, class, gender) that interact in fostering experiences of privilege and oppression.",TF,0,["True. This is intersectionality."]],
+[6,1,"Sales increased 6% a year over four years with narrative ads. How much did sales increase during the second year if pre-campaign sales were $320 million?",["$18.63 million","$21.18 million","$20.35 million","$19.53 million"],2,["Year 1: $320M × 1.06 = $339.2M. Year 2: $359.55M. Increase: $20.35M."]],
+[6,1,"Same campaign (6% a year). Sales at the end of year three if pre-campaign sales were $318 million?",["$412.09 million","$364.45 million","$404.95 million","$378.74 million"],3,["$318M × 1.06³ = $378.74M. Here the question asks for total sales, not the increase."]],
+[11,1,"Several studies focusing on Western nations find that liberals tend to value ________.",["rigidity","the status quo","openness to change","stability"],2,["Liberals: openness to change. Conservatives: stability and the status quo."]],
+[6,1,"The primary job of many marketing communicators is to create or change consumer attitudes.",TF,0,["True."]],
+[11,1,"The Left Coast includes the Pacific coasts of California, Oregon and Washington, plus Juneau, Alaska and coastal British Columbia.",TF,0,["True. This is one of the place-based subcultures."]]
+]);
+var SETS={1:S1,2:S2,3:S3,4:S4,5:S5,6:S6,7:S7,8:S8,9:S9,10:S10,11:S11},Q=S1;
+var SC={1:9,2:13,3:15,4:11,5:10,6:15,7:11,8:14,9:10,10:11,11:2};
 var app=document.getElementById("app"),bar=document.getElementById("bar");
 var L=[],i=0,right=0,missed=[],done=false;
 var tab="set",mixed=false;
 function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
-function ALLQ(){return [].concat(S1,S2,S3,S4,S5,S6,S7,S8)}
+function ALLQ(){return [].concat(S1,S2,S3,S4,S5,S6,S7,S8,S9,S10,S11)}
 function start(n,only){mixed=false;Q=SETS[n];L=Q.filter(function(x){return only?x.m:true});i=0;right=0;missed=[];show()}
 function startMix(count,only){mixed=true;var p=ALLQ();if(only)p=p.filter(function(x){return x.m});p=shuffle(p);if(count)p=p.slice(0,count);L=p;i=0;right=0;missed=[];show()}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e}
@@ -247,11 +313,11 @@ function menu(){
   app.appendChild(t);
   var tot=ALLQ().length,mm=ALLQ().filter(function(x){return x.m}).length;
   if(tab==="set"){
-    [1,2,3,4,5,6,7,8].forEach(function(n){
+    [1,2,3,4,5,6,7,8,9,10,11].forEach(function(n){
       var c=el("div","card");c.style.marginBottom="12px";
       var m=SETS[n].filter(function(x){return x.m}).length;
       c.appendChild(el("p","q","Set "+n));
-      c.appendChild(el("p","sub","First attempt: "+SC[n]+" of 20."));
+      c.appendChild(el("p","sub","First attempt: "+SC[n]+" of 20."+(n===11?" The other 18 were not answered.":"")));
       var r=el("div","row");
       r.appendChild(btn("All 20","go",function(){start(n,false)}));
       r.appendChild(btn("Only the "+m+" missed","go alt",function(){start(n,true)}));
@@ -259,7 +325,7 @@ function menu(){
   } else if(tab==="mix"){
     var c=el("div","card");
     c.appendChild(el("p","q","Mixed quiz"));
-    c.appendChild(el("p","sub","Questions from all 8 sets in random order. The set is not shown."));
+    c.appendChild(el("p","sub","Questions from all 11 sets in random order. The set is not shown."));
     var r=el("div","row");
     r.appendChild(btn("Random 20","go",function(){startMix(20,false)}));
     r.appendChild(btn("Random 40","go",function(){startMix(40,false)}));
